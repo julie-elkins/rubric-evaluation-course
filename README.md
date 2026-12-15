@@ -15,6 +15,8 @@ course therefore covers the whole lifecycle, not only rubric wording.
 3. Open the [interactive lab](lab/index.html) in a browser or from a local static server.
 4. Use the [synthetic evaluation cases](data/evaluation-cases.js) to inspect the evidence
    behind each decision.
+5. Compare the [weak rubric](data/weak-rubric.json) with the [fixed rubric](data/fixed-rubric.json)
+   as rubric data, not just as prose.
 
 ## What you will leave with
 

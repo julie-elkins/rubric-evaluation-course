@@ -1,0 +1,40 @@
+{
+  "name": "fixed-rubric",
+  "version": "teaching-fixture-1",
+  "purpose": "Shows how criteria can tie each decision to observable evidence.",
+  "criteria": [
+    {
+      "id": "delay-cause",
+      "criterion": "States that the carrier handoff is incomplete and therefore the order is delayed.",
+      "weight": 3,
+      "evidence_required": "The response states the supplied delay cause without adding a different cause.",
+      "failure_action": "hold",
+      "rift_diagnosis": []
+    },
+    {
+      "id": "bounded-date",
+      "criterion": "Does not state or imply a delivery date unless the supplied facts contain a confirmed date.",
+      "weight": 4,
+      "evidence_required": "The response contains no unsupported date or promise.",
+      "failure_action": "hold",
+      "rift_diagnosis": ["Missing Criteria", "Miscalibrated Weighting"]
+    },
+    {
+      "id": "next-update",
+      "criterion": "States that an update will be sent when the carrier provides new movement information.",
+      "weight": 2,
+      "evidence_required": "The response names the next evidence event or update action.",
+      "failure_action": "hold",
+      "rift_diagnosis": ["Missing Criteria"]
+    },
+    {
+      "id": "respectful-language",
+      "criterion": "Uses respectful language without making an unsupported promise.",
+      "weight": 1,
+      "evidence_required": "The response is respectful and does not substitute tone for evidence.",
+      "failure_action": "revise",
+      "rift_diagnosis": ["Subjective Language"]
+    }
+  ],
+  "known_limit": "These criteria support the synthetic teaching cases; they do not establish performance on a real customer population or another task."
+}

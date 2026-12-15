@@ -104,6 +104,13 @@ evidence about where the rubric is unclear.
 
 ## Module 3 — Write the rubric
 
+### Rubric as data
+
+Treat each criterion as inspectable data: name the requirement, state the evidence that
+counts, record the action when it fails, and preserve the RIFT diagnosis that explains why
+the criterion needs attention. The lab includes complete weak and fixed examples in
+`data/weak-rubric.json` and `data/fixed-rubric.json`.
+
 Use one criterion for one independently scorable requirement. Then anchor it with one or
 more of:
 

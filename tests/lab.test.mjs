@@ -61,6 +61,7 @@ test("RIFT version and public-content boundary are explicit", async () => {
   assert.match(lesson, /April 2026 RIFT version/);
   assert.match(lesson, /frozen set/);
   assert.match(lesson, /fresh set/);
+  assert.match(lesson, /Rubric as data/);
 });
 
 test("lab page exposes an accessible case selector and live result regions", async () => {
@@ -70,5 +71,15 @@ test("lab page exposes an accessible case selector and live result regions", asy
   assert.match(page, /aria-live="polite"/g);
   assert.match(page, /Skip to content/);
   assert.match(script, /<caption>Weak versus fixed rubric decisions<\/caption>/);
+  assert.match(page, /method-strip/);
   assert.equal(courseData.rubricVersions.fixed.riftFlags.length, 0);
+});
+
+test("rubric examples expose inspectable evidence and action fields", async () => {
+  const weak = JSON.parse(await readFile(path.join(root, "data", "weak-rubric.json"), "utf8"));
+  const fixed = JSON.parse(await readFile(path.join(root, "data", "fixed-rubric.json"), "utf8"));
+  assert.equal(weak.version, "teaching-fixture-1");
+  assert.equal(fixed.version, "teaching-fixture-1");
+  assert.ok(weak.criteria.every((criterion) => criterion.evidence_required && criterion.failure_action && criterion.rift_diagnosis));
+  assert.ok(fixed.criteria.some((criterion) => criterion.weight === 4));
 });
