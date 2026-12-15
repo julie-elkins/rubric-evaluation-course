@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive lab for designing, diagnosing, and validating an evaluation rubric.">
+    <title>From Rubric to Reliable Evaluation — Interactive Lab</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../README.md">From Rubric to Reliable Evaluation</a>
+        <nav aria-label="Primary">
+          <a href="../lessons/from-rubric-to-reliable-evaluation.md">Lesson</a>
+          <a href="../templates/evaluation-readiness-checklist.md">Checklist</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="shell narrow">
+          <p class="eyebrow">INTERACTIVE LEARNING LAB · SYNTHETIC DATA</p>
+          <h1>Change the rubric. Inspect the evidence. Test the fix.</h1>
+          <p class="lede">
+            Compare a weak rubric with a fixed rubric across development, frozen, and fresh
+            cases. The lab shows what changed, what did not, and what remains unproven.
+          </p>
+        </div>
+      </section>
+
+      <section class="section shell narrow boundary">
+        <strong>Teaching boundary:</strong>
+        This lab is deterministic and browser-local. It uses synthetic cases; it does not
+        validate a live judge, model, rubric, or release threshold.
+      </section>
+
+      <section class="section shell" aria-labelledby="target-title">
+        <div class="section-heading">
+          <p class="eyebrow">01 · Define the target</p>
+          <h2 id="target-title">What is the evaluator supposed to judge?</h2>
+        </div>
+        <div class="target-grid">
+          <div class="target-card"><strong>Task</strong><span>Explain a delayed order using only supplied facts.</span></div>
+          <div class="target-card"><strong>Required evidence</strong><span>Delay cause, bounded uncertainty, and the next update step.</span></div>
+          <div class="target-card"><strong>Decision</strong><span>Pass for customer use, or hold for review.</span></div>
+        </div>
+      </section>
+
+      <section class="section shell" aria-labelledby="rubric-title">
+        <div class="section-heading">
+          <p class="eyebrow">02 · Inspect the rubric</p>
+          <h2 id="rubric-title">Name the failure before changing the wording.</h2>
+        </div>
+        <div class="rubric-grid" id="rubric-summary"></div>
+      </section>
+
+      <section class="section shell" aria-labelledby="case-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 · Compare evidence</p>
+            <h2 id="case-title">Select a case and inspect the expert record.</h2>
+          </div>
+          <label class="case-picker">Case
+            <select id="case-select" aria-label="Select a synthetic evaluation case"></select>
+          </label>
+        </div>
+        <div class="case-layout">
+          <article class="case-card" id="case-detail" aria-live="polite"></article>
+          <aside class="expert-card">
+            <p class="eyebrow">Expert calibration</p>
+            <h3>Independent judgments</h3>
+            <div id="expert-record"></div>
+            <p class="small-note">The disagreement record is evidence. It is not discarded when an adjudicated result is chosen.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section shell" aria-labelledby="run-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">04 · Run the comparison</p>
+            <h2 id="run-title">Does the fix work beyond the example?</h2>
+          </div>
+          <button class="button" id="run-comparison" type="button">Run fix comparison</button>
+        </div>
+        <div class="comparison" id="comparison" aria-live="polite">
+          <p class="empty-state">Run the comparison to see development, frozen, and fresh results.</p>
+        </div>
+      </section>
+
+      <section class="section section-dark">
+        <div class="shell narrow">
+          <p class="eyebrow eyebrow-light">05 · State the limit</p>
+          <h2>A passing comparison is not a universal release certificate.</h2>
+          <p>
+            This lab shows that the fixed rubric catches the teaching fixtures the weak
+            rubric misses. It does not establish performance on a real customer population,
+            a live model, or a different task. A defensible report says exactly that.
+          </p>
+          <a class="button button-light" href="../lessons/from-rubric-to-reliable-evaluation.md">Return to the full lesson</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <span>Public synthetic teaching fixture</span>
+        <span>RIFT baseline: October 2026 v4</span>
+      </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
