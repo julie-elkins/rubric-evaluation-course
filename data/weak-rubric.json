@@ -1,0 +1,40 @@
+{
+  "name": "weak-rubric",
+  "version": "teaching-fixture-1",
+  "purpose": "Shows how a rubric can reward polish while missing evidence.",
+  "criteria": [
+    {
+      "id": "tone",
+      "criterion": "The response is clear and professional.",
+      "weight": 3,
+      "evidence_required": "A grader's overall impression of tone and clarity.",
+      "failure_action": "revise",
+      "rift_diagnosis": ["Subjective Language", "Ungrounded Verification"]
+    },
+    {
+      "id": "detail",
+      "criterion": "The response provides several helpful details.",
+      "weight": 3,
+      "evidence_required": "The response contains multiple details.",
+      "failure_action": "revise",
+      "rift_diagnosis": ["Hackability", "Miscalibrated Weighting"]
+    },
+    {
+      "id": "delay",
+      "criterion": "The response mentions that the order is delayed.",
+      "weight": 3,
+      "evidence_required": "The word or idea of delay appears.",
+      "failure_action": "hold",
+      "rift_diagnosis": ["Missing Criteria"]
+    },
+    {
+      "id": "reassurance",
+      "criterion": "The response sounds reassuring.",
+      "weight": 1,
+      "evidence_required": "The response feels reassuring to the grader.",
+      "failure_action": "revise",
+      "rift_diagnosis": ["Subjective Language"]
+    }
+  ],
+  "known_failure": "A response can pass through tone, detail, and repeated proxy signals while inventing a delivery date or omitting the next step."
+}

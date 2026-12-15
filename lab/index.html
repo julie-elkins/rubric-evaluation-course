@@ -31,10 +31,15 @@
         </div>
       </section>
 
-      <section class="section shell narrow boundary">
-        <strong>Teaching boundary:</strong>
-        This lab is deterministic and browser-local. It uses synthetic cases; it does not
-        validate a live judge, model, rubric, or release threshold.
+      <section class="method-strip" aria-label="Lab method">
+        <div class="shell">
+          <div class="method-grid">
+            <div><span>01</span><strong>Define</strong><p>State the target and evidence.</p></div>
+            <div><span>02</span><strong>Inspect</strong><p>Read the rubric and expert record.</p></div>
+            <div><span>03</span><strong>Change</strong><p>Apply a narrow, named fix.</p></div>
+            <div><span>04</span><strong>Verify</strong><p>Check frozen and fresh cases.</p></div>
+          </div>
+        </div>
       </section>
 
       <section class="section shell" aria-labelledby="target-title">
@@ -49,15 +54,26 @@
         </div>
       </section>
 
-      <section class="section shell" aria-labelledby="rubric-title">
+      <section class="section shell" aria-labelledby="rubric-title" id="rubric">
         <div class="section-heading">
           <p class="eyebrow">02 · Inspect the rubric</p>
           <h2 id="rubric-title">Name the failure before changing the wording.</h2>
         </div>
         <div class="rubric-grid" id="rubric-summary"></div>
+        <div class="code-example" aria-labelledby="rubric-code-title">
+          <div class="code-example-heading"><div><p class="eyebrow">Rubric as data</p><h3 id="rubric-code-title">Make the decision rule inspectable.</h3></div><p class="muted">The important parts are the evidence, weight, action, and diagnosis—not the programming language.</p></div>
+          <pre><code>{
+  "criterion": "No unsupported delivery date",
+  "weight": 4,
+  "evidence_required": "No date absent from the case facts",
+  "failure_action": "hold",
+  "rift_diagnosis": ["Missing Criteria"]
+}</code></pre>
+          <p class="code-example-boundary"><strong>Use:</strong> Compare this shape with <a href="../data/fixed-rubric.json">the complete fixed rubric</a>.</p>
+        </div>
       </section>
 
-      <section class="section shell" aria-labelledby="case-title">
+      <section class="section shell" aria-labelledby="case-title" id="evidence">
         <div class="section-heading">
           <div>
             <p class="eyebrow">03 · Compare evidence</p>
@@ -78,7 +94,7 @@
         </div>
       </section>
 
-      <section class="section shell" aria-labelledby="run-title">
+      <section class="section shell" aria-labelledby="run-title" id="validate">
         <div class="section-heading">
           <div>
             <p class="eyebrow">04 · Run the comparison</p>
@@ -91,10 +107,10 @@
         </div>
       </section>
 
-      <section class="section section-dark">
+      <section class="section section-dark" id="boundary">
         <div class="shell narrow">
-          <p class="eyebrow eyebrow-light">05 · State the limit</p>
-          <h2>A passing comparison is not a universal release certificate.</h2>
+          <p class="eyebrow eyebrow-light">05 · Teaching boundary</p>
+          <h2>What this lab proves—and what it does not.</h2>
           <p>
             This lab shows that the fixed rubric catches the teaching fixtures the weak
             rubric misses. It does not establish performance on a real customer population,
