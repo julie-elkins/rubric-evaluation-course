@@ -18,6 +18,9 @@ course therefore covers the whole lifecycle, not only rubric wording.
 5. Compare the [weak rubric](data/weak-rubric.json) with the [fixed rubric](data/fixed-rubric.json)
    as rubric data, not just as prose.
 
+6. Read [Generative AI in assessment decisions](lessons/ai-in-assessment-decisions.md)
+   to connect rubric design to learner-facing AI-use expectations.
+
 ## What you will leave with
 
 - a defined evaluation target and evidence boundary;
@@ -27,6 +30,8 @@ course therefore covers the whole lifecycle, not only rubric wording.
 - a meta-evaluation plan for the evaluator;
 - a fix-validation plan using development, frozen, and fresh cases;
 - a bounded statement of what the evidence does not establish.
+- a learner-facing boundary for whether an AI use bypasses, supports, or extends
+  the intended learning.
 
 ## Public boundary
 
@@ -68,3 +73,6 @@ python3 -m http.server 8000
 ```
 
 Then open `http://localhost:8000/lab/`.
+
+The additional assessment-decision lesson is synthetic and provider-neutral. It
+does not determine institutional policy or replace subject-matter review.

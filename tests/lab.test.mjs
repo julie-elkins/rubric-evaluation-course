@@ -83,3 +83,16 @@ test("rubric examples expose inspectable evidence and action fields", async () =
   assert.ok(weak.criteria.every((criterion) => criterion.evidence_required && criterion.failure_action && criterion.rift_diagnosis));
   assert.ok(fixed.criteria.some((criterion) => criterion.weight === 4));
 });
+
+test("assessment decision lesson keeps the AI-use boundary explicit", async () => {
+  const lesson = await readFile(
+    path.join(root, "lessons", "ai-in-assessment-decisions.md"),
+    "utf8",
+  );
+  assert.match(lesson, /bypasses/);
+  assert.match(lesson, /supports/);
+  assert.match(lesson, /extends/);
+  assert.match(lesson, /learner-facing expectation/i);
+  assert.match(lesson, /What this lesson proves—and what it does not/);
+  assert.match(lesson, /synthetic/i);
+});
