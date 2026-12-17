@@ -20,6 +20,10 @@ course therefore covers the whole lifecycle, not only rubric wording.
 
 6. Read [Generative AI in assessment decisions](lessons/ai-in-assessment-decisions.md)
    to connect rubric design to learner-facing AI-use expectations.
+7. Read [Evaluation Fundamentals](lessons/evaluation-fundamentals.md) for a reusable
+   seven-step path from decision target to current evidence.
+8. Open the [Evaluation Fundamentals lab](lab/evaluation-fundamentals.html) and change
+   one condition at a time to see why a result may need to be held.
 
 ## What you will leave with
 
@@ -32,6 +36,8 @@ course therefore covers the whole lifecycle, not only rubric wording.
 - a bounded statement of what the evidence does not establish.
 - a learner-facing boundary for whether an AI use bypasses, supports, or extends
   the intended learning.
+- a reusable evaluation review checklist covering outcomes, data, comparisons, results,
+  interpretation, process evidence, and operational currency.
 
 ## Public boundary
 
@@ -76,3 +82,8 @@ Then open `http://localhost:8000/lab/`.
 
 The additional assessment-decision lesson is synthetic and provider-neutral. It
 does not determine institutional policy or replace subject-matter review.
+
+The fundamentals lesson and lab are also synthetic and provider-neutral. The seven-step
+sequence adapts the visible six-part webinar checklist with a seventh maintenance step so
+that version changes, deprecations, reruns, and benchmark contamination remain part of the
+learning boundary.

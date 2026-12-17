@@ -6,6 +6,11 @@ import path from "node:path";
 
 import { courseData, evaluationCases } from "../data/evaluation-cases.js";
 import { compareRubrics, evaluateCase, summariseSet } from "../lab/app.js";
+import {
+  defaultFundamentalsScenario,
+  evaluateFundamentals,
+  fundamentalSteps,
+} from "../data/evaluation-fundamentals.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -95,4 +100,51 @@ test("assessment decision lesson keeps the AI-use boundary explicit", async () =
   assert.match(lesson, /learner-facing expectation/i);
   assert.match(lesson, /What this lesson proves—and what it does not/);
   assert.match(lesson, /synthetic/i);
+});
+
+test("fundamentals path has seven reusable decision checks", () => {
+  assert.equal(fundamentalSteps.length, 7);
+  assert.deepEqual(
+    fundamentalSteps.map((step) => step.title),
+    [
+      "Define the outcome",
+      "Check the dataset",
+      "Set up comparisons",
+      "Check the results",
+      "Interpret the results",
+      "Inspect the process",
+      "Keep the evaluation current",
+    ],
+  );
+  assert.equal(evaluateFundamentals(defaultFundamentalsScenario).decision, "proceed-to-review");
+});
+
+test("fundamentals decision changes when a required evidence condition is weakened", () => {
+  const result = evaluateFundamentals({ ...defaultFundamentalsScenario, process: "missing" });
+  assert.equal(result.decision, "hold");
+  assert.equal(result.holds.length, 1);
+  assert.match(result.holds[0].evidence, /score|inputs|run record/i);
+});
+
+test("fundamentals materials state the synthetic boundary and maintenance adaptation", async () => {
+  const lesson = await readFile(path.join(root, "lessons", "evaluation-fundamentals.md"), "utf8");
+  const checklist = await readFile(path.join(root, "templates", "evaluation-fundamentals-checklist.md"), "utf8");
+  const page = await readFile(path.join(root, "lab", "evaluation-fundamentals.html"), "utf8");
+  assert.match(lesson, /explicit adaptation/i);
+  assert.match(lesson, /synthetic, deterministic/i);
+  assert.match(checklist, /Keep the evaluation current/);
+  assert.match(checklist, /benchmark contamination/i);
+  assert.match(page, /aria-live="polite"/g);
+  assert.match(page, /<ol class="fundamentals-method-list">/);
+  assert.match(page, /Seven checks for deciding whether an evaluation is ready/);
+  assert.match(page, /what the evidence supports/);
+  assert.match(page, /State the decision, pass bar, blocking failures/);
+  assert.match(page, /<pre><code>/);
+});
+
+test("fundamentals lab is local and does not use network or browser storage", async () => {
+  const page = await readFile(path.join(root, "lab", "evaluation-fundamentals.html"), "utf8");
+  const script = await readFile(path.join(root, "lab", "evaluation-fundamentals.js"), "utf8");
+  assert.doesNotMatch(page, /https?:\/\//);
+  assert.doesNotMatch(script, /fetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|navigator\.sendBeacon/);
 });
